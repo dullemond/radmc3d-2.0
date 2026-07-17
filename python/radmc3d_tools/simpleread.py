@@ -59,6 +59,33 @@ class simplereaddataobject(object):
     def __init__(self,datatype):
         self.datatype = datatype
 
+class dustkappaobject(object):
+    """
+    Dust opacity object for the RADMC-3D simpleread.py functions.
+    """
+    def __init__(self):
+        self.datatype = 'dustkappa'
+        self.species  = None
+    def plot(self,ax=None,color=None):
+        """
+        Make a log-log plot of this opacity.
+
+        ARGUMENTS:
+          ax          The axis object (None means make new subplot)
+          color       The color (None means automatic)
+        """
+        if ax is None:
+            fig,ax = plt.subplots()
+        if color is None:
+            ax.loglog(self.wav,self.kappa_abs,label='abs')
+            ax.loglog(self.wav,self.kappa_sca,label='scat')
+        else:
+            ax.loglog(self.wav,self.kappa_abs,color=color,label=self.species)
+            ax.loglog(self.wav,self.kappa_sca,':',color=color)
+        ax.set_xlabel(r'$\lambda\;[\mu m]$')
+        ax.set_ylabel(r'$\kappa\;[cm^2/g]$')
+        return fig,ax
+
 def read_grid():
     """
     Reading the amr_grid.inp file, but only for regular grids (not for octree ones). 
@@ -84,7 +111,7 @@ def read_grid():
     data  = np.fromfile(fname, count=-1, sep=" ", dtype=np.float64)
 
     # Read the header
-    hdr   = np.array(data[:10], dtype=np.int)
+    hdr   = np.array(data[:10], dtype=np.int_)
     data  = data[10:]
 
     # Check the file format
@@ -150,7 +177,7 @@ def read_dustdens(indexorder='fortran'):
     data      = np.fromfile(fname, count=-1, sep=" ", dtype=np.float64)
     
     # Read the header
-    hdr       = np.array(data[:3], dtype=np.int)
+    hdr       = np.array(data[:3], dtype=np.int_)
     data      = data[3:]
 
     # Check the file format
@@ -209,7 +236,7 @@ def read_dusttemp(indexorder='fortran'):
     data      = np.fromfile(fname, count=-1, sep=" ", dtype=np.float64)
     
     # Read the header
-    hdr       = np.array(data[:3], dtype=np.int)
+    hdr       = np.array(data[:3], dtype=np.int_)
     data      = data[3:]
 
     # Check the file format
@@ -409,7 +436,9 @@ def read_dustkappa(species=None):
     if species[-4:]=='.inp': species = species[:-4]
 
     # Read that dust opacity
-    dustkappa = simplereaddataobject('dustkappa')
+    #dustkappa = simplereaddataobject('dustkappa')
+    dustkappa = dustkappaobject()
+    dustkappa.species = species
     fname     = 'dustkappa_'+species+'.inp'
     print('Reading '+ fname)
     with open(fname, 'r') as rfile:
@@ -472,7 +501,7 @@ def read_gastemp(indexorder='fortran'):
     data      = np.fromfile(fname, count=-1, sep=" ", dtype=np.float64)
 
     # Read the header
-    hdr       = np.array(data[:2], dtype=np.int)
+    hdr       = np.array(data[:2], dtype=np.int_)
     data      = data[2:]
 
     # Check the file format
@@ -527,7 +556,7 @@ def read_gasvelocity(indexorder='fortran'):
     data      = np.fromfile(fname, count=-1, sep=" ", dtype=np.float64)
 
     # Read the header
-    hdr       = np.array(data[:2], dtype=np.int)
+    hdr       = np.array(data[:2], dtype=np.int_)
     data      = data[2:]
 
     # Check the file format
@@ -584,7 +613,7 @@ def read_molnumdens(molecule,indexorder='fortran'):
     data      = np.fromfile(fname, count=-1, sep=" ", dtype=np.float64)
 
     # Read the header
-    hdr       = np.array(data[:2], dtype=np.int)
+    hdr       = np.array(data[:2], dtype=np.int_)
     data      = data[2:]
 
     # Check the file format
@@ -640,7 +669,7 @@ def read_mollevelpop(molecule,indexorder='fortran'):
     data      = np.fromfile(fname, count=-1, sep=" ", dtype=np.float64)
 
     # Read the header
-    hdr       = np.array(data[:3], dtype=np.int)
+    hdr       = np.array(data[:3], dtype=np.int_)
     data      = data[3:]
 
     # Check the file format
@@ -658,7 +687,7 @@ def read_mollevelpop(molecule,indexorder='fortran'):
     mollevelpop.nlevels = hdr[2]
 
     # Identities of the levels (for associating them to the levels in the molecule_xxxx.inp file)
-    hdr       = np.array(data[:mollevelpop.nlevels], dtype=np.int)
+    hdr       = np.array(data[:mollevelpop.nlevels], dtype=np.int_)
     data      = data[mollevelpop.nlevels:]
     mollevelpop.levels = hdr
 
@@ -716,7 +745,7 @@ def read_mean_intensity(indexorder='fortran'):
     data      = np.fromfile(fname, count=-1, sep=" ", dtype=np.float64)
 
     # Read the header
-    hdr       = np.array(data[:3], dtype=np.int)
+    hdr       = np.array(data[:3], dtype=np.int_)
     data      = data[3:]
 
     # Get the frequencies
@@ -788,7 +817,7 @@ def read_subbox(name='dust_temperature',indexorder='fortran'):
     data      = np.fromfile(fname, count=-1, sep=" ", dtype=np.float64)
 
     # Extract the header and create the main data box
-    hdr       = np.array(data[:15], dtype=np.int)
+    hdr       = np.array(data[:15], dtype=np.int_)
     data      = data[15:]
 
     # Get the grid data
