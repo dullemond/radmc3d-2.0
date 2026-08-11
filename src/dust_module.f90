@@ -2400,7 +2400,11 @@ subroutine find_dust_alignfact_interpol(freq,mu,ispec,iabs,iscat,  &
            imu = nmu-1
         endif
      endif
-     if((imu.lt.1).or.(imu.gt.nmu)) stop 8202
+     if((imu.lt.1).or.(imu.gt.nmu)) then
+        write(stdo,*) ispec,imu,nmu,mu
+        write(stdo,*) dust_kappa_arrays(ispec)%alignmu
+        stop 8214
+     endif
      epsmu = (mu-dust_kappa_arrays(ispec)%alignmu(imu)) /            &
               (dust_kappa_arrays(ispec)%alignmu(imu+1)-              &
                dust_kappa_arrays(ispec)%alignmu(imu))
