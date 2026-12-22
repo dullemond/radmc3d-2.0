@@ -113,10 +113,13 @@ logical :: amrray_spheres_flag
 !$OMP THREADPRIVATE(amrray_icross)
 !$OMP THREADPRIVATE(amrray_cell,amrray_nextcell)
 !$OMP THREADPRIVATE(amrray_ix_curr,amrray_iy_curr,amrray_iz_curr,amrray_ix_next,amrray_iy_next,amrray_iz_next)
-!$OMP THREADPRIVATE(amrray_sint1,amrray_sint2,amrray_cost1,amrray_cost2)
-!$OMP THREADPRIVATE(amrray_sinp1,amrray_sinp2,amrray_cosp1,amrray_cosp2)
-!$OMP THREADPRIVATE(thetagrid_cross_equator)
 !$OMP THREADPRIVATE(amrray_ispherehit)
+!
+! NOTE: amrray_sint1/2, amrray_cost1/2, amrray_sinp1/2, amrray_cosp1/2 and
+!       thetagrid_cross_equator must NOT be threadprivate: they are set once,
+!       by the master thread, in amrray_initialize() and are only read after
+!       that. If they were threadprivate, the other threads would never get
+!       their values.
 
 !doubleprecision :: pi,pihalf,twopi
 !parameter(pi=3.141592653589793238d0)

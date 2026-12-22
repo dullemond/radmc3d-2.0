@@ -75,6 +75,12 @@ module sources_module
   !$OMP THREADPRIVATE(sources_dustdens,sources_dusttemp)
   !!!!!!$OMP THREADPRIVATE(sources_dustkappa_a,sources_dustkappa_s)
   !$OMP THREADPRIVATE(sources_alpha_a,sources_alpha_s)
+  !$OMP THREADPRIVATE(sources_local_doppler_curr,sources_local_turb_curr,sources_local_temp_curr)
+  !$OMP THREADPRIVATE(sources_local_line_nup_curr,sources_local_line_ndown_curr)
+  !$OMP THREADPRIVATE(sources_local_doppler_prev,sources_local_turb_prev,sources_local_temp_prev)
+  !$OMP THREADPRIVATE(sources_local_line_nup_prev,sources_local_line_ndown_prev)
+  !$OMP THREADPRIVATE(sources_local_doppler_end,sources_local_turb_end,sources_local_temp_end)
+  !$OMP THREADPRIVATE(sources_local_line_nup_end,sources_local_line_ndown_end)
 contains
 
 !-------------------------------------------------------------------
@@ -369,12 +375,14 @@ subroutine sources_cleanup()
   if(allocated(sources_vertex_line_ndown)) deallocate(sources_vertex_line_ndown)
   if(allocated(sources_cell_line_nup)) deallocate(sources_cell_line_nup)
   if(allocated(sources_cell_line_ndown)) deallocate(sources_cell_line_ndown)
+  !$OMP PARALLEL
   if(allocated(sources_local_line_nup_curr)) deallocate(sources_local_line_nup_curr)
   if(allocated(sources_local_line_ndown_curr)) deallocate(sources_local_line_ndown_curr)
   if(allocated(sources_local_line_nup_prev)) deallocate(sources_local_line_nup_prev)
   if(allocated(sources_local_line_ndown_prev)) deallocate(sources_local_line_ndown_prev)
   if(allocated(sources_local_line_nup_end)) deallocate(sources_local_line_nup_end)
   if(allocated(sources_local_line_ndown_end)) deallocate(sources_local_line_ndown_end)
+  !$OMP END PARALLEL
   !
   ! Stellar source templates
   !

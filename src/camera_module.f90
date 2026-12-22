@@ -304,6 +304,7 @@ module camera_module
   !
   !!!!!!$OMP THREADPRIVATE(camera_nrrefine)
   !$OMP THREADPRIVATE(camera_intensity_iquv)
+  !$OMP THREADPRIVATE(camera_istar)
 contains
 
 
@@ -4077,12 +4078,14 @@ subroutine camera_make_rect_image(img,tausurf)
            !
            if(camera_catch_doppler_line) then
               if(allocated(sources_vertex_line_nup)) then
+                 !$OMP PARALLEL
                  deallocate(sources_local_line_ndown_curr)
                  deallocate(sources_local_line_nup_curr)
                  deallocate(sources_local_line_ndown_prev)
                  deallocate(sources_local_line_nup_prev)
                  deallocate(sources_local_line_ndown_end)
                  deallocate(sources_local_line_nup_end)
+                 !$OMP END PARALLEL
                  deallocate(sources_cell_line_ndown)
                  deallocate(sources_cell_line_nup)
                  deallocate(sources_vertex_line_ndown)
@@ -4097,12 +4100,14 @@ subroutine camera_make_rect_image(img,tausurf)
               allocate(sources_vertex_line_ndown(1:sources_vertex_lines_nractivetot,1:amr_nr_vertices_max))
               allocate(sources_cell_line_nup(1:sources_vertex_lines_nractivetot,1:amr_nr_vertices_max))
               allocate(sources_cell_line_ndown(1:sources_vertex_lines_nractivetot,1:amr_nr_vertices_max))
+              !$OMP PARALLEL
               allocate(sources_local_line_nup_curr(1:sources_vertex_lines_nractivetot))
               allocate(sources_local_line_ndown_curr(1:sources_vertex_lines_nractivetot))
               allocate(sources_local_line_nup_prev(1:sources_vertex_lines_nractivetot))
               allocate(sources_local_line_ndown_prev(1:sources_vertex_lines_nractivetot))
               allocate(sources_local_line_nup_end(1:sources_vertex_lines_nractivetot))
               allocate(sources_local_line_ndown_end(1:sources_vertex_lines_nractivetot))
+              !$OMP END PARALLEL
            endif
         endif
         !
@@ -7150,12 +7155,14 @@ subroutine camera_make_circ_image()
            !
            if(camera_catch_doppler_line) then
               if(allocated(sources_vertex_line_nup)) then
+                 !$OMP PARALLEL
                  deallocate(sources_local_line_ndown_curr)
                  deallocate(sources_local_line_nup_curr)
                  deallocate(sources_local_line_ndown_prev)
                  deallocate(sources_local_line_nup_prev)
                  deallocate(sources_local_line_ndown_end)
                  deallocate(sources_local_line_nup_end)
+                 !$OMP END PARALLEL
                  deallocate(sources_cell_line_ndown)
                  deallocate(sources_cell_line_nup)
                  deallocate(sources_vertex_line_ndown)
@@ -7170,12 +7177,14 @@ subroutine camera_make_circ_image()
               allocate(sources_vertex_line_ndown(1:sources_vertex_lines_nractivetot,1:amr_nr_vertices_max))
               allocate(sources_cell_line_nup(1:sources_vertex_lines_nractivetot,1:amr_nr_vertices_max))
               allocate(sources_cell_line_ndown(1:sources_vertex_lines_nractivetot,1:amr_nr_vertices_max))
+              !$OMP PARALLEL
               allocate(sources_local_line_nup_curr(1:sources_vertex_lines_nractivetot))
               allocate(sources_local_line_ndown_curr(1:sources_vertex_lines_nractivetot))
               allocate(sources_local_line_nup_prev(1:sources_vertex_lines_nractivetot))
               allocate(sources_local_line_ndown_prev(1:sources_vertex_lines_nractivetot))
               allocate(sources_local_line_nup_end(1:sources_vertex_lines_nractivetot))
               allocate(sources_local_line_ndown_end(1:sources_vertex_lines_nractivetot))
+              !$OMP END PARALLEL
            endif
         endif
         !
