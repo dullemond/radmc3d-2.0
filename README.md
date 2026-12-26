@@ -15,7 +15,7 @@ To learn what can be done with RADMC-3D and how to use it, please consult the ex
 Simple example models are found in the `examples/` directory. The README files in these directories explain how to run the models.
 
 ## BUG REPORT for the OpenMP-accelerated image ray-tracing (22.12.2026)
-Apparently the OpenMP image ray-tracing modus has a bug when two rays enter the same cell at the same time. Thanks, Jonas von Cappeln, for pointing this out. This bug is not yet identified nor fixed. 
+This OpenMP image ray-tracing version (branch) still had a bug that was fixed in the master branch, but not yet in this branch. In the master branch it was relatively harmless, but for the parallellization of the image ray-tracing it caused problems. It is now fixed. Thanks, Jonas von Cappeln, for pointing this out. 
 
 ## Website
 For more information, please consult the website http://www.ita.uni-heidelberg.de/~dullemond/software/radmc-3d
